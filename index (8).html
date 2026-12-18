@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Cognitive Firewall | Inclusive AI & Scam Shield</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --safe: #10b981;
+            --warn: #f59e0b;
+            --danger: #ef4444;
+            --accent: #38bdf8;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid #334155;
+        }
+        header { text-align: center; margin-bottom: 25px; }
+        .badge {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        h1 { margin: 10px 0 5px; font-size: 26px; }
+        p.subtitle { color: var(--muted); font-size: 14px; margin: 0; }
+        
+        .presets {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .preset-btn {
+            background: #334155;
+            color: #e2e8f0;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .preset-btn:hover { background: #475569; }
+        
+        textarea {
+            width: 100%;
+            height: 120px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            color: var(--text);
+            padding: 15px;
+            font-size: 15px;
+            resize: vertical;
+        }
+        textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+        
+        .scan-btn {
+            width: 100%;
+            background: var(--accent);
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .scan-btn:hover { background: #7dd3fc; }
+
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #0f172a;
+            border: 2px solid #334155;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .visual-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+        .pulse-icon { font-size: 36px; animation: pulse 1.2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+        
+        .universal-cues {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        .cue-card {
+            background: #1e293b;
+            padding: 12px 8px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+        .cue-card span { display: block; font-size: 24px; margin-bottom: 5px; }
+        .cue-card small { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+
+        .triggers-list { margin-top: 10px; }
+        .trigger-tag {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid #ef4444;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin: 4px 4px 4px 0;
+        }
+        footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            border-top: 1px solid #334155;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">GLOBAL INCLUSIVE CYBER-PSYCHOLOGY TOOL</span>
+        <h1>🛡️ Universal Cognitive Firewall</h1>
+        <p class="subtitle">Detects AI Manipulation & Psychological Panic Triggers with Zero-Language Visual Alerts</p>
+    </header>
+
+    <div style="margin-bottom: 8px; font-size: 13px; color: var(--muted);">Test Global Scam Scenarios (Click to load):</div>
+    <div class="presets">
+        <button class="preset-btn" onclick="loadSample('arrest')">🚨 Digital Arrest Threat</button>
+        <button class="preset-btn" onclick="loadSample('ceo')">👔 CEO Deepfake Urgent Transfer</button>
+        <button class="preset-btn" onclick="loadSample('nfc')">💳 Bank NFC / Holiday Breach</button>
+        <button class="preset-btn" onclick="loadSample('safe')">✅ Normal Team Message</button>
+    </div>
+
+    <textarea id="msgInput" placeholder="Paste any suspicious WhatsApp message, email, SMS, or urgent executive request here to scan its psychological risk..."></textarea>
+    
+    <button class="scan-btn" onclick="analyzeThreat()">🔍 Scan Psychological & Visual Risk</button>
+
+    <div class="result-box" id="resultBox">
+        <div class="visual-banner" id="visualBanner">
+            <div>
+                <div id="riskLevelText" style="font-size: 20px;">HIGH COGNITIVE THREAT</div>
+                <div id="riskSubText" style="font-size: 13px; font-weight: 400; opacity: 0.9;">Do not act under emotional pressure</div>
+            </div>
+            <div class="pulse-icon" id="visualEmoji">🛑</div>
+        </div>
+
+        <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px; font-weight: 600;">UNIVERSAL VISUAL ACTION PROTOCOL (DEAF & GLOBAL ACCESSIBLE):</div>
+        <div class="universal-cues" id="universalCues"></div>
+
+        <div style="margin-top: 15px;">
+            <strong style="font-size: 14px;">🧠 Psychological Triggers Detected:</strong>
+            <div class="triggers-list" id="triggersList"></div>
+        </div>
+
+        <div style="margin-top: 15px; background: #1e293b; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.5;" id="psychAdvice"></div>
+    </div>
+
+    <footer>
+        Built by <strong>Neha Rani</strong> | Founder, <strong>The Human Firewall Initiative</strong><br>
+        Bridging Cyber Forensics, Cognitive Psychology & Deaf/Hard-of-Hearing Digital Accessibility
+    </footer>
+</div>
+
+<script>
+    const samples = {
+        arrest: "URGENT NOTICE: CBI & Narcotics Dept. Your Aadhaar and parcel have illegal items. Stay on Skype video call immediately or an arrest warrant will be executed in 30 minutes. Do not tell anyone.",
+        ceo: "Hi, I am currently in a confidential board meeting and cannot take calls. Please process an urgent wire transfer of $48,500 to our new vendor before 4 PM today. Keep this strictly confidential.",
+        nfc: "Security Alert: Unauthorized login on your bank account due to recent data breach. Download our verification app and tap your debit card on the back of your phone within 10 minutes to block fraud.",
+        safe: "Hi team, just a reminder that our weekly project sync is scheduled for tomorrow at 11 AM. Let me know if you need any slides reviewed beforehand."
+    };
+
+    function loadSample(type) {
+        document.getElementById('msgInput').value = samples[type];
+        analyzeThreat();
+    }
+
+    function analyzeThreat() {
+        const text = document.getElementById('msgInput').value.trim().toLowerCase();
+        if (!text) {
+            alert("Please enter or select a message to analyze.");
+            return;
+        }
+
+        let score = 0;
+        let triggers = [];
+
+        const rules = [
+            { words: ['urgent', 'immediately', 'minutes', 'today', 'now', 'expire', '4 pm', 'countdown'], label: '⏳ Artificial Time Urgency (Panic Induction)', pts: 25 },
+            { words: ['police', 'cbi', 'arrest', 'warrant', 'court', 'legal', 'customs', 'narcotics', 'authority'], label: '⚖️ Authority & Fear Coercion', pts: 35 },
+            { words: ['confidential', 'do not tell', 'secret', 'alone', 'skype', 'video call'], label: '🔒 Isolation & Secrecy Trap', pts: 30 },
+            { words: ['transfer', 'wire', 'payment', 'bank', 'card', 'tap', 'nfc', 'otp', 'app', 'download', 'verify'], label: '💳 Financial / Credential Extraction', pts: 30 },
+            { words: ['ceo', 'director', 'board meeting', 'breach', 'unauthorized', 'prize', 'won'], label: '🎭 Impersonation / Social Engineering', pts: 25 }
+        ];
+
+        rules.forEach(rule => {
+            if (rule.words.some(w => text.includes(w))) {
+                score += rule.pts;
+                triggers.push(rule.label);
+            }
+        });
+
+        const resultBox = document.getElementById('resultBox');
+        const banner = document.getElementById('visualBanner');
+        const levelText = document.getElementById('riskLevelText');
+        const subText = document.getElementById('riskSubText');
+        const emoji = document.getElementById('visualEmoji');
+        const cues = document.getElementById('universalCues');
+        const triggersList = document.getElementById('triggersList');
+        const advice = document.getElementById('psychAdvice');
+
+        resultBox.style.display = 'block';
+
+        if (score >= 50) {
+            banner.style.background = 'rgba(239, 68, 68, 0.2)';
+            banner.style.border = '1px solid #ef4444';
+            banner.style.color = '#fca5a5';
+            levelText.innerText = `CRITICAL THREAT (${Math.min(score, 99)}% Manipulation Risk)`;
+            subText.innerText = 'High probability of AI-assisted social engineering or coercion.';
+            emoji.innerText = '🛑';
+            cues.innerHTML = `<div class="cue-card"><span>✋</span><small>STOP & FREEZE</small></div> <div class="cue-card"><span>📵</span><small>NO PAYMENT / TAP</small></div> <div class="cue-card"><span>📞</span><small>VERIFY OFFLINE</small></div>`;
+            advice.innerHTML = `<strong>🧠 Cyber-Psychology Insight:</strong> This message deliberately triggers your brain's <em>Amygdala (Fight-or-Flight response)</em> using urgency and fear so you bypass critical thinking. <strong>Protocol:</strong> Pause for 5 minutes and verify through an independent, official phone number.`;
+        } else if (score >= 20) {
+            banner.style.background = 'rgba(245, 158, 11, 0.2)';
+            banner.style.border = '1px solid #f59e0b';
+            banner.style.color = '#fcd34d';
+            levelText.innerText = `MODERATE CAUTION (${score}% Risk Score)`;
+            subText.innerText = 'Contains persuasion or urgency cues. Verify sender identity.';
+            emoji.innerText = '⚠️';
+            cues.innerHTML = `<div class="cue-card"><span>👁️</span><small>CHECK SENDER</small></div> <div class="cue-card"><span>🔗</span><small>NO BLIND CLICKS</small></div> <div class="cue-card"><span>💬</span><small>CONFIRM DIRECTLY</small></div>`;
+            advice.innerHTML = `<strong>🧠 Cyber-Psychology Insight:</strong> Scammers often use subtle urgency to rush busy professionals. Double-check the sender's exact email/number before responding.`;
+        } else {
+            banner.style.background = 'rgba(16, 185, 129, 0.2)';
+            banner.style.border = '1px solid #10b981';
+            banner.style.color = '#6ee7b7';
+            levelText.innerText = `LOW RISK (Safe Cognitive Pattern)`;
+            subText.innerText = 'No high-pressure psychological manipulation detected.';
+            emoji.innerText = '✅';
+            cues.innerHTML = `<div class="cue-card"><span>🟢</span><small>NORMAL TONE</small></div> <div class="cue-card"><span>🧘</span><small>NO PANIC CUES</small></div> <div class="cue-card"><span>🛡️</span><small>STAY AWARE</small></div>`;
+            advice.innerHTML = `<strong>🧠 Cyber-Psychology Insight:</strong> This communication respects normal decision-making time without forcing panic or secrecy.`;
+        }
+
+        triggersList.innerHTML = triggers.length
+            ? triggers.map(t => `<span class="trigger-tag">${t}</span>`).join('')
+            : 'None detected.';
+    }
+</script>
+</body>
+</html>
