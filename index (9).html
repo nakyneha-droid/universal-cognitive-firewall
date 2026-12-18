@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Cognitive Firewall | Global Behavioral Cyber-Resilience Platform</title>
+    <style>
+        :root {
+            --bg: #070d19;
+            --surface: #111827;
+            --surface-light: #1f2937;
+            --border: #374151;
+            --text: #f9fafb;
+            --muted: #9ca3af;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.25);
+            --safe: #10b981;
+            --warn: #f59e0b;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body {
+            background: radial-gradient(circle at top, #0f172a 0%, #070d19 100%);
+            color: var(--text);
+            margin: 0;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        .app-shell {
+            max-width: 960px;
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+            overflow: hidden;
+        }
+        /* Top Global Utility Bar */
+        .top-bar {
+            background: #0b1120;
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12px;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #34d399;
+            font-weight: 600;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+        .controls-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        select {
+            background: var(--surface-light);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        header {
+            padding: 28px 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .framework-tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        h1 { margin: 12px 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+        .subtitle { color: var(--muted); font-size: 14px; max-width: 680px; margin: 0 auto; }
+
+        /* Navigation */
+        .nav-bar {
+            display: flex;
+            background: #0b1120;
+            padding: 8px 16px;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+        .nav-btn {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid transparent;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .nav-btn:hover { color: var(--text); background: var(--surface-light); }
+        .nav-btn.active {
+            background: var(--accent);
+            color: #070d19;
+            font-weight: 700;
+        }
+        .nav-btn.sos-btn { color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+        .nav-btn.sos-btn.active { background: var(--danger); color: #fff; }
+
+        .content-area { padding: 24px; }
+        .panel { display: none; }
+        .panel.active { display: block; animation: slideUp 0.25s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Scanner Elements */
+        .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .chip {
+            background: var(--surface-light);
+            color: #e5e7eb;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .chip:hover { border-color: var(--accent); color: var(--accent); }
+        textarea {
+            width: 100%;
+            height: 115px;
+            background: #0b1120;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            padding: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+        textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .action-btn {
+            width: 100%;
+            background: var(--accent);
+            color: #070d19;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .action-btn:hover { filter: brightness(1.1); }
+
+        /* Executive Telemetry Output */
+        .telemetry-box {
+            display: none;
+            margin-top: 22px;
+            background: #0b1120;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+        }
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+        .pulse-symbol { font-size: 38px; animation: pulse 1.2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.14); } 100% { transform: scale(1); } }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .visual-tile {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+        .visual-tile .icon { font-size: 26px; display: block; margin-bottom: 6px; }
+        .visual-tile .label { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: #e5e7eb; }
+
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .metric-card {
+            background: var(--surface);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .metric-card small { color: var(--muted); font-size: 11px; display: block; }
+        .metric-card strong { font-size: 16px; color: var(--accent); }
+
+        .tag {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin: 4px 6px 4px 0;
+        }
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .sec-btn {
+            background: var(--surface-light);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .sec-btn:hover { border-color: var(--accent); }
+
+        /* Simulator Cards */
+        .sim-card {
+            background: #0b1120;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+        .sim-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--surface-light);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 11px 14px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .sim-opt:hover { border-color: var(--accent); }
+
+        /* SOS Cards */
+        .sos-card {
+            background: #0b1120;
+            border-left: 4px solid var(--danger);
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+        .sos-card h3 { margin: 0 0 6px; font-size: 15px; color: #fca5a5; }
+        .sos-card p { margin: 0; font-size: 13px; color: #d1d5db; line-height: 1.5; }
+
+        footer {
+            background: #0b1120;
+            padding: 18px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        @media (max-width: 600px) {
+            .visual-grid, .metrics-bar, .btn-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- Top Global Region & Language Bar -->
+    <div class="top-bar">
+        <div class="status-pill"><span class="dot"></span> <span id="t_status">GLOBAL COGNITIVE TELEMETRY ACTIVE</span></div>
+        <div class="controls-group">
+            <select id="regionSelect" onchange="updateRegion()">
+                <option value="GLOBAL">🌍 Global / International</option>
+                <option value="IN">🇮🇳 India (1930 / I4C)</option>
+                <option value="US">🇺🇸 United States (IC3 / FBI)</option>
+                <option value="UK">🇬🇧 United Kingdom (Action Fraud)</option>
+                <option value="EU">🇪🇺 European Union (Europol)</option>
+                <option value="AU">🇦🇺 Australia (Scamwatch)</option>
+                <option value="UAE">🇦🇪 UAE / Middle East (eCrime)</option>
+            </select>
+            <select id="langSelect" onchange="updateLanguage()">
+                <option value="en">🌐 English</option>
+                <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="ar">🇦🇪 العربية</option>
+            </select>
+        </div>
+    </div>
+
+    <header>
+        <span class="framework-tag" id="t_badge">HUMAN-CENTRIC CYBER RESILIENCE & ACCESSIBILITY STANDARD</span>
+        <h1 id="t_title">🛡️ Universal Cognitive Firewall</h1>
+        <p class="subtitle" id="t_sub">Enterprise & Public Behavioral Threat Analyzer • Zero-Language Visual Alerts for Deaf & Global Communities</p>
+    </header>
+
+    <div class="nav-bar">
+        <button class="nav-btn active" onclick="openTab('scanner', this)" id="tab_scan">🔍 AI Threat Scanner</button>
+        <button class="nav-btn" onclick="openTab('simulator', this)" id="tab_sim">🧠 Executive Stress Drill</button>
+        <button class="nav-btn sos-btn" onclick="openTab('sos', this)" id="tab_sos">🚨 Global 5-Min SOS</button>
+        <button class="nav-btn" onclick="openTab('methodology', this)" id="tab_meth">📊 Research & Standards</button>
+    </div>
+
+    <div class="content-area">
+        <!-- PANEL 1: SCANNER -->
+        <div id="scanner" class="panel active">
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px;" id="t_preset_lbl">Test Real-World Global Threat Vectors:</div>
+            <div class="preset-row">
+                <button class="chip" onclick="loadSample('arrest')">🚨 Digital Arrest / Legal Coercion</button>
+                <button class="chip" onclick="loadSample('ceo')">👔 CEO Deepfake Wire Fraud</button>
+                <button class="chip" onclick="loadSample('nfc')">💳 Bank NFC / Data Breach Trap</button>
+                <button class="chip" onclick="loadSample('safe')">✅ Verified Routine Message</button>
+            </div>
+
+            <textarea id="msgInput" placeholder="Paste any suspicious email, WhatsApp/SMS text, or urgent executive request to evaluate cognitive manipulation risk..."></textarea>
+            <button class="action-btn" onclick="runAnalysis()" id="t_scan_btn">Analyze Cognitive & Visual Risk</button>
+
+            <div class="telemetry-box" id="telemetryBox">
+                <div class="alert-header" id="alertHeader">
+                    <div>
+                        <div id="riskTitle" style="font-size: 19px; font-weight: 800;"></div>
+                        <div id="riskSub" style="font-size: 13px; opacity: 0.9; margin-top: 2px;"></div>
+                    </div>
+                    <div class="pulse-symbol" id="riskIcon"></div>
+                </div>
+
+                <div style="font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px;">
+                    UNIVERSAL ZERO-LANGUAGE VISUAL PROTOCOL (DEAF / HARD-OF-HEARING ACCESSIBLE):
+                </div>
+                <div class="visual-grid" id="visualGrid"></div>
+
+                <div class="metrics-bar">
+                    <div class="metric-card"><small>AMYGDALA HIJACK INDEX</small><strong id="m_panic">0%</strong></div>
+                    <div class="metric-card"><small>COERCION / AUTHORITY</small><strong id="m_auth">LOW</strong></div>
+                    <div class="metric-card"><small>ACCESSIBILITY ALERT</small><strong id="m_vis">GREEN</strong></div>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <strong style="font-size: 13px;">Detected Behavioral & Psychological Triggers:</strong>
+                    <div id="triggerTags" style="margin-top: 6px;"></div>
+                </div>
+
+                <div id="neuroAdvice" style="background: var(--surface); padding: 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; border: 1px solid var(--border);"></div>
+
+                <div class="btn-row">
+                    <button class="sec-btn" onclick="downloadAudit()">📄 Export Executive Audit Report</button>
+                    <button class="sec-btn" onclick="openTab('sos', document.getElementById('tab_sos'))">🚨 Open Emergency Helpline</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 2: EXECUTIVE STRESS DRILL -->
+        <div id="simulator" class="panel">
+            <h3 style="margin-top: 0;">60-Second Behavioral Stress-Test</h3>
+            <p style="font-size: 13px; color: var(--muted);">Designed for corporate teams, executives, and students to test decision-making under artificial urgency.</p>
+            
+            <div class="sim-card">
+                <strong>Scenario 1 (AI Voice Clone & Urgency):</strong>
+                <p style="font-size: 13px; color: #d1d5db;">You receive an urgent WhatsApp voice note sounding exactly like your CEO/Director asking for an immediate confidential vendor transfer before a board meeting ends in 15 minutes.</p>
+                <button class="sim-opt" onclick="checkSim(this, false)">A) Process the payment immediately to avoid delaying the board meeting.</button>
+                <button class="sim-opt" onclick="checkSim(this, true)">B) Pause, ignore the urgency, and call the CEO on their pre-verified internal extension/number.</button>
+                <button class="sim-opt" onclick="checkSim(this, false)">C) Reply on WhatsApp asking if the message is real.</button>
+                <div class="sim-feedback" style="margin-top: 10px; font-size: 13px; font-weight: 600;"></div>
+            </div>
+
+            <div class="sim-card">
+                <strong>Scenario 2 (Authority & Isolation Trap):</strong>
+                <p style="font-size: 13px; color: #d1d5db;">A video caller in a police uniform claims your ID is linked to money laundering and orders you not to disconnect or inform anyone while under "Digital Investigation."</p>
+                <button class="sim-opt" onclick="checkSim(this, false)">A) Stay on the video call and share bank balance details to prove innocence.</button>
+                <button class="sim-opt" onclick="checkSim(this, true)">B) Disconnect immediately—law enforcement agencies globally never conduct arrests or demand money over video calls.</button>
+                <div class="sim-feedback" style="margin-top: 10px; font-size: 13px; font-weight: 600;"></div>
+            </div>
+        </div>
+
+        <!-- PANEL 3: GLOBAL 5-MIN SOS -->
+        <div id="sos" class="panel">
+            <div id="regionalHelplineBox" style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); padding: 16px; border-radius: 12px; margin-bottom: 16px;"></div>
+
+            <div class="sos-card">
+                <h3>Step 1: Network & Device Isolation (0–60 Seconds)</h3>
+                <p>Enable <strong>Airplane Mode</strong> or disconnect Wi-Fi/Mobile Data immediately to terminate remote-access trojans. Never tap a debit/credit card on the back of your phone during a verification call.</p>
+            </div>
+            <div class="sos-card">
+                <h3>Step 2: Financial Freeze & Official Reporting (1–3 Minutes)</h3>
+                <p>Contact your bank's 24/7 fraud desk to freeze outgoing transfers, then file an immediate report on your country's official cybercrime portal listed above.</p>
+            </div>
+            <div class="sos-card">
+                <h3>Step 3: Forensic Evidence Preservation (3–5 Minutes)</h3>
+                <p>Capture unedited screenshots of phone numbers, transaction IDs, email headers, and chat logs. Do not factory-reset the device.</p>
+            </div>
+        </div>
+
+        <!-- PANEL 4: RESEARCH & METHODOLOGY -->
+        <div id="methodology" class="panel">
+            <h3 style="margin-top: 0;">Scientific & Accessibility Architecture</h3>
+            <p style="font-size: 13px; color: #d1d5db; line-height: 1.6;">
+                Traditional cybersecurity focuses on technical perimeter defense, leaving the human cognitive layer exposed to AI-driven social engineering. Furthermore, audio-based warnings exclude over <strong>430 million Deaf and Hard-of-Hearing individuals</strong> worldwide.
+            </p>
+            <div class="metrics-bar">
+                <div class="metric-card"><small>PILLAR 1</small><strong>Cognitive Psychology</strong><div style="font-size: 12px; color: var(--muted); margin-top: 4px;">Counters Amygdala hijack, urgency bias, and authority compliance.</div></div>
+                <div class="metric-card"><small>PILLAR 2</small><strong>Visual Accessibility</strong><div style="font-size: 12px; color: var(--muted); margin-top: 4px;">Zero-language iconography and color telemetry aligned with WCAG principles.</div></div>
+                <div class="metric-card"><small>PILLAR 3</small><strong>Cyber Forensics</strong><div style="font-size: 12px; color: var(--muted); margin-top: 4px;">Rapid incident containment and evidence preservation protocols.</div></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div><strong>The Human Firewall Initiative</strong> • Founded by <strong>Neha Rani</strong> (Cyber Forensics & Clinical Psychology)</div>
+        <div>Open Global Public Good • Version 3.0</div>
+    </footer>
+</div>
+
+<script>
+    const regionalData = {
+        GLOBAL: { name: "Global / International", helpline: "Contact your local National CERT / Police Cyber Unit & Bank 24/7 Fraud Desk immediately.", portal: "Interpol / National Cyber Crime Portal" },
+        IN: { name: "India", helpline: "National Cyber Crime Helpline: Dial 1930 (24x7)", portal: "cybercrime.gov.in (I4C - Ministry of Home Affairs)" },
+        US: { name: "United States", helpline: "FBI Internet Crime Complaint Center (IC3) & FTC", portal: "ic3.gov | reportfraud.ftc.gov" },
+        UK: { name: "United Kingdom", helpline: "Action Fraud UK: Dial 0300 123 2040", portal: "actionfraud.police.uk" },
+        EU: { name: "European Union", helpline: "National Police / Europol Cybercrime Reporting", portal: "europol.europa.eu/report-a-crime" },
+        AU: { name: "Australia", helpline: "Australian Cyber Security Centre: Dial 1300 292 371", portal: "cyber.gov.au | scamwatch.gov.au" },
+        UAE: { name: "UAE / Middle East", helpline: "Dubai Police eCrime / Abu Dhabi Aman: Dial 901 / 800 2626", portal: "ecrime.ae" }
+    };
+
+    const i18n = {
+        en: { title: "🛡️ Universal Cognitive Firewall", sub: "Enterprise & Public Behavioral Threat Analyzer • Zero-Language Visual Alerts for Deaf & Global Communities", btn: "Analyze Cognitive & Visual Risk" },
+        hi: { title: "🛡️ यूनिवर्सल कॉग्निटिव फ़ायरवॉल", sub: "वैश्विक साइबर-मनोविज्ञान और विज़ुअल सुरक्षा उपकरण • बधिर (Deaf) और सभी समुदायों के लिए सुलभ", btn: "मनोवैज्ञानिक और विज़ुअल जोखिम जांचें" },
+        es: { title: "🛡️ Cortafuegos Cognitivo Universal", sub: "Analizador Global de Manipulación IA • Alertas Visuales Sin Barreras de Idioma", btn: "Analizar Riesgo Cognitivo y Visual" },
+        fr: { title: "🛡️ Pare-feu Cognitif Universel", sub: "Analyseur Comportemental Global • Alertes Visuelles Universelles et Accessibles", btn: "Analyser le Risque Cognitif et Visuel" },
+        ar: { title: "🛡️ جدار الحماية المعرفي العالمي", sub: "محلل التلاعب النفسي والذكاء الاصطناعي • تنبيهات بصرية عالمية بدون عوائق لغوية", btn: "تحليل المخاطر النفسية والبصرية" }
+    };
+
+    const samples = {
+        arrest: "URGENT NOTICE: CBI / Federal Narcotics Dept. Your ID and parcel contain illegal items. Remain on video call immediately or an arrest warrant will be executed in 30 minutes. Do not inform anyone.",
+        ceo: "Hi, I am in a confidential board meeting and cannot take calls. Please process an urgent wire transfer of $48,500 to our new vendor before 4 PM today. Keep this strictly confidential.",
+        nfc: "Security Alert: Unauthorized login on your bank account due to recent data breach. Download our verification app and tap your debit card on the back of your phone within 10 minutes.",
+        safe: "Hi team, just a reminder that our weekly project sync is scheduled for tomorrow at 11 AM. Please share any slides you would like reviewed beforehand."
+    };
+
+    let currentAudit = "";
+
+    function updateRegion() {
+        const reg = document.getElementById('regionSelect').value;
+        const info = regionalData[reg];
+        document.getElementById('regionalHelplineBox').innerHTML = `
+            <div style="font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase;">ACTIVE EMERGENCY ROUTING: ${info.name}</div>
+            <div style="font-size: 16px; font-weight: 700; margin: 4px 0;">📞 ${info.helpline}</div>
+            <div style="font-size: 13px; color: #d1d5db;">🌐 Official Portal: <strong>${info.portal}</strong></div>
+        `;
+    }
+
+    function updateLanguage() {
+        const lang = document.getElementById('langSelect').value;
+        document.getElementById('t_title').innerText = i18n[lang].title;
+        document.getElementById('t_sub').innerText = i18n[lang].sub;
+        document.getElementById('t_scan_btn').innerText = i18n[lang].btn;
+    }
+
+    function openTab(id, btn) {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function loadSample(key) {
+        document.getElementById('msgInput').value = samples[key];
+        runAnalysis();
+    }
+
+    function runAnalysis() {
+        const raw = document.getElementById('msgInput').value.trim();
+        const text = raw.toLowerCase();
+        if (!text) {
+            alert("Please enter or select a message to analyze.");
+            return;
+        }
+
+        let score = 0;
+        let triggers = [];
+        let hasAuth = false;
+
+        const rules = [
+            { words: ['urgent', 'immediately', 'minutes', 'today', 'now', 'expire', '4 pm', 'countdown'], label: 'Artificial Time Urgency (Panic Induction)', pts: 25 },
+            { words: ['police', 'cbi', 'federal', 'arrest', 'warrant', 'court', 'legal', 'customs', 'narcotics'], label: 'Authority & Fear Coercion', pts: 35, auth: true },
+            { words: ['confidential', 'do not tell', 'do not inform', 'secret', 'alone', 'skype', 'video call'], label: 'Isolation & Secrecy Trap', pts: 30 },
+            { words: ['transfer', 'wire', 'payment', 'bank', 'card', 'tap', 'nfc', 'otp', 'app', 'download', 'verify'], label: 'Financial / Credential Extraction', pts: 30 },
+            { words: ['ceo', 'director', 'board meeting', 'breach', 'unauthorized', 'prize', 'won'], label: 'Executive Impersonation / Social Engineering', pts: 25, auth: true }
+        ];
+
+        rules.forEach(r => {
+            if (r.words.some(w => text.includes(w))) {
+                score += r.pts;
+                triggers.push(r.label);
+                if (r.auth) hasAuth = true;
+            }
+        });
+
+        const box = document.getElementById('telemetryBox');
+        const header = document.getElementById('alertHeader');
+        const title = document.getElementById('riskTitle');
+        const sub = document.getElementById('riskSub');
+        const icon = document.getElementById('riskIcon');
+        const grid = document.getElementById('visualGrid');
+        const advice = document.getElementById('neuroAdvice');
+
+        box.style.display = 'block';
+        const finalScore = Math.min(score, 99);
+        document.getElementById('m_panic').innerText = finalScore + "%";
+        document.getElementById('m_auth').innerText = hasAuth ? "HIGH" : "LOW";
+
+        let statusLabel = "";
+        if (score >= 50) {
+            statusLabel = `CRITICAL COGNITIVE THREAT (${finalScore}% Risk)`;
+            header.style.background = "rgba(239, 68, 68, 0.2)";
+            header.style.border = "1px solid #ef4444";
+            header.style.color = "#fca5a5";
+            icon.innerText = "🛑";
+            document.getElementById('m_vis').innerText = "RED PULSE";
+            document.getElementById('m_vis').style.color = "#ef4444";
+            grid.innerHTML = `
+                <div class="visual-tile"><span class="icon">✋</span><span class="label">STOP & FREEZE</span></div>
+                <div class="visual-tile"><span class="icon">📵</span><span class="label">NO PAY / NO TAP</span></div>
+                <div class="visual-tile"><span class="icon">📞</span><span class="label">VERIFY OFFLINE</span></div>
+            `;
+            advice.innerHTML = `<strong>🧠 Behavioral Forensics Analysis:</strong> This message uses high-intensity fear and artificial deadlines to trigger an <em>Amygdala Hijack</em>, suppressing rational verification. <strong>Mandatory Action:</strong> Break contact immediately and verify via an independent, official number.`;
+        } else if (score >= 20) {
+            statusLabel = `MODERATE CAUTION (${finalScore}% Risk)`;
+            header.style.background = "rgba(245, 158, 11, 0.2)";
+            header.style.border = "1px solid #f59e0b";
+            header.style.color = "#fcd34d";
+            icon.innerText = "⚠️";
+            document.getElementById('m_vis').innerText = "AMBER";
+            document.getElementById('m_vis').style.color = "#f59e0b";
+            grid.innerHTML = `
+                <div class="visual-tile"><span class="icon">👁️</span><span class="label">AUDIT SENDER</span></div>
+                <div class="visual-tile"><span class="icon">🔗</span><span class="label">NO BLIND CLICKS</span></div>
+                <div class="visual-tile"><span class="icon">💬</span><span class="label">CONFIRM DIRECTLY</span></div>
+            `;
+            advice.innerHTML = `<strong>🧠 Behavioral Forensics Analysis:</strong> Contains subtle persuasion or urgency cues designed to rush busy decision-makers. Verify the sender's identity out-of-band before acting.`;
+        } else {
+            statusLabel = `LOW RISK (Safe Behavioral Pattern)`;
+            header.style.background = "rgba(16, 185, 129, 0.2)";
+            header.style.border = "1px solid #10b981";
+            header.style.color = "#6ee7b7";
+            icon.innerText = "✅";
+            document.getElementById('m_vis').innerText = "GREEN";
+            document.getElementById('m_vis').style.color = "#10b981";
+            grid.innerHTML = `
+                <div class="visual-tile"><span class="icon">🟢</span><span class="label">NORMAL TONE</span></div>
+                <div class="visual-tile"><span class="icon">🧘</span><span class="label">NO COERCION</span></div>
+                <div class="visual-tile"><span class="icon">🛡️</span><span class="label">STAY VIGILANT</span></div>
+            `;
+            advice.innerHTML = `<strong>🧠 Behavioral Forensics Analysis:</strong> No acute panic, isolation, or financial coercion triggers detected.`;
+        }
+
+        title.innerText = statusLabel;
+        sub.innerText = score >= 50 ? "High probability of AI-assisted social engineering." : (score >= 20 ? "Verify sender identity before taking action." : "Standard communication pattern.");
+        document.getElementById('triggerTags').innerHTML = triggers.length
+            ? triggers.map(t => `<span class="tag">${t}</span>`).join('')
+            : '<span style="color: var(--muted); font-size: 12px;">No manipulation triggers detected.</span>';
+
+        const reg = regionalData[document.getElementById('regionSelect').value];
+        currentAudit = `UNIVERSAL COGNITIVE FIREWALL - EXECUTIVE RISK AUDIT
+Framework: The Human Firewall Initiative (Founded by Neha Rani)
+Timestamp: ${new Date().toUTCString()}
+Region Context: ${reg.name} (${reg.helpline})
+------------------------------------------------------------
+ASSESSMENT: ${statusLabel}
+AMYGDALA HIJACK SCORE: ${finalScore}%
+DETECTED TRIGGERS: ${triggers.length ? triggers.join(' | ') : 'None'}
+ANALYZED CONTENT: "${raw}"
+------------------------------------------------------------
+PROTOCOL: Pause decision-making under urgency. Verify out-of-band.`;
+    }
+
+    function downloadAudit() {
+        if (!currentAudit) return;
+        const blob = new Blob([currentAudit], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Global-Cognitive-Firewall-Audit.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function checkSim(btn, isCorrect) {
+        const fb = btn.parentElement.querySelector('.sim-feedback');
+        if (isCorrect) {
+            fb.style.color = "#34d399";
+            fb.innerText = "✅ Correct Executive Protocol: Breaking artificial urgency and verifying out-of-band neutralizes AI voice/video deepfakes.";
+        } else {
+            fb.style.color = "#f87171";
+            fb.innerText = "❌ Vulnerability Triggered: Acting inside the scammer's communication channel or under time pressure leads to compromise.";
+        }
+    }
+
+    updateRegion();
+</script>
+</body>
+</html>
